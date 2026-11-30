@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "taskId": "T-0001",
+  "status": "needs_review",
+  "updatedAt": "2026-11-23T19:39:51Z",
+  "agent": "claude-code",
+  "plan": "Hook (s-hook) is approved and locked: write a proposal with reader-first copy for cm-1. Proof (s-proof) is open: edit scenes/s-proof/scene.html so the W4 dot lands with a bigger overshoot and a ring pulse (cm-2). Keep 16 h -> 3 h unchanged.",
+  "summary": "Proof: the W4 dot now drops in, overshoots to 1.8x and settles, with one accent ring pulse at 1.95 s. Hook: proposal pr-hook-names-reader offers \"You edit less. / You ship more.\" for your approval; scenes.json is unchanged.",
+  "readRevisions": { "storyboard/scenes.json": 1, "storyboard/comments.json": 1 },
+  "changedFiles": ["scenes/s-proof/scene.html"],
+  "proposals": ["pr-hook-names-reader"],
+  "addressedCommentIds": ["cm-1", "cm-2"],
+  "previews": [],
+  "validation": { "command": "node ../../tools/lcs-validate.mjs .", "passed": true, "output": "valid" },
+  "assumptions": ["16 h -> 3 h kept exactly as user-provided fact.", "Reader-first copy is creative interpretation; no new claims.", "No separate preview file: the app preview shows the change."],
+  "blockers": []
+}

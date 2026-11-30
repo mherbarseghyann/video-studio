@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "bk_neutral_demo",
+  "version": 1,
+  "name": "Neutral demo brand",
+  "colors": { "primary": "#FF5B2E", "secondary": "#2E5BFF", "accent": "#3DD6B5", "background": "#0E0F12", "text": "#F4F1EA" },
+  "fonts": {
+    "display": { "family": "Inter Variable", "file": "assets/fonts/inter-latin-wght.woff2", "weight": 760 },
+    "body": { "family": "Inter Variable", "file": "assets/fonts/inter-latin-wght.woff2", "weight": 420 },
+    "caption": { "family": "Inter Variable", "file": "assets/fonts/inter-latin-wght.woff2", "weight": 600 }
+  },
+  "rules": { "surface": "dark", "radius": "soft", "line": "hairline", "tone": "calm, precise" },
+  "notes": "Sample kit for tests. Not a real brand."
+}

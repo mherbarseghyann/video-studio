@@ -1,0 +1,30 @@
+{
+  "name": "creative-studio",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "description": "Local-first video and motion-design studio. Collaborates with Claude Code through project files only.",
+  "main": "src/main/main.mjs",
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "start": "vite build && electron src/main/main.mjs",
+    "test:ops": "node test/ops.mjs",
+    "test:ui": "rm -rf out.nosync/test-project && cp -R test/fixtures/phase05-project out.nosync/test-project && vite build && electron src/main/main.mjs --project out.nosync/test-project --harness out.nosync/ui.json --suite ui --shots out.nosync/ui-shots",
+    "validate": "node tools/lcs-validate.mjs"
+  },
+  "dependencies": {
+    "@hyperframes/producer": "^0.9.86",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "electron": "^45.4.1",
+    "typescript": "5.9",
+    "vite": "^8.3.8"
+  }
+}

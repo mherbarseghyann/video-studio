@@ -1,0 +1,12 @@
+<!-- Motion layer test: typing with a caret, backspace, and words on 16th notes. Times are beats (120 BPM, beat 0 at 0.5 s). -->
+<div class="mo" data-duration="4">
+  <div class="kicker" data-m="rise" data-at="beat:0" data-out="beat:4" data-m-out="sink">Motion layer · test</div>
+  <div class="line" data-m="type" data-at="beat:1" data-caret data-out="beat:4" data-m-out="backspace">Build me a robot arm</div>
+  <p class="words" data-m="rise" data-split="words" data-stagger="1 16th" data-at="beat:5">Prompt. Engineer. Print.</p>
+</div>
+<style>
+.mo{position:absolute;inset:0;container-type:size;color:var(--brand-text);font-family:var(--font-display)}
+.mo .kicker{position:absolute;left:8cqw;top:30cqh;font:500 3.4cqw/1 var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--brand-accent)}
+.mo .line{position:absolute;left:8cqw;right:8cqw;top:40cqh;font:700 7.4cqw/1.1 var(--font-display);letter-spacing:-.02em}
+.mo .words{position:absolute;left:8cqw;right:8cqw;top:58cqh;margin:0;font:760 8.6cqw/1.05 var(--font-display);letter-spacing:-.03em}
+</style>

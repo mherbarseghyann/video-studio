@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "revision": 2,
+  "updatedBy": "app:proposal",
+  "scenes": [
+    {
+      "id": "s-hook",
+      "title": "Hook",
+      "role": "hook",
+      "objective": "Say the promise in one line.",
+      "direction": "Big type, rises in word by word, calm.",
+      "spokenCopy": "",
+      "onScreenCopy": "You edit less.\nYou ship more.",
+      "durationFrames": 90,
+      "durationLocked": false,
+      "composition": {
+        "kind": "title",
+        "template": "title-rise"
+      },
+      "status": "approved",
+      "approval": {
+        "state": "approved",
+        "at": "2026-11-23T22:00:00Z",
+        "revision": 1
+      }
+    },
+    {
+      "id": "s-proof",
+      "title": "Proof",
+      "role": "proof",
+      "objective": "Show the time saved as one falling line.",
+      "direction": "One line drops across four weeks; dots land on each week.",
+      "spokenCopy": "",
+      "onScreenCopy": "Hours per video",
+      "durationFrames": 105,
+      "durationLocked": false,
+      "composition": {
+        "kind": "scene-html",
+        "path": "scenes/s-proof/scene.html"
+      },
+      "status": "needs_review"
+    },
+    {
+      "id": "s-footage",
+      "title": "Demo",
+      "role": "demonstration",
+      "objective": "Show real footage with a label.",
+      "direction": "Full-bleed footage, lower-third label.",
+      "spokenCopy": "",
+      "onScreenCopy": "Real footage, real timing",
+      "durationFrames": 105,
+      "durationLocked": false,
+      "transitionIn": {
+        "kind": "crossfade",
+        "frames": 15
+      },
+      "composition": {
+        "kind": "media"
+      },
+      "status": "draft"
+    }
+  ]
+}

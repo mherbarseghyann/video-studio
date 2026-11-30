@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "updatedBy": "app",
+  "id": "p_01JPOCSAMPLE",
+  "name": "PoC sample - product teaser",
+  "status": "in_progress",
+  "fps": 30,
+  "brandKitRef": { "id": "bk_neutral_demo", "version": 1 },
+  "activeProfileId": "vertical",
+  "profiles": [
+    { "id": "vertical", "label": "Reels 9:16", "width": 1080, "height": 1920,
+      "safeZones": [ { "id": "ui-safe", "label": "Platform UI safe area", "x": 6, "y": 12, "w": 76, "h": 64 } ] },
+    { "id": "horizontal", "label": "X / LinkedIn 16:9", "width": 1920, "height": 1080,
+      "safeZones": [ { "id": "title-safe", "label": "Title safe", "x": 5, "y": 5, "w": 90, "h": 90 } ] }
+  ]
+}

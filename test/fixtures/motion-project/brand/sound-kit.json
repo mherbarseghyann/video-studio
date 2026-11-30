@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "updatedBy": "app",
+  "sounds": {
+    "tick": {
+      "files": [
+        "assets/library/sounds/kenney-interface-sounds/click_001.ogg",
+        "assets/library/sounds/kenney-interface-sounds/click_002.ogg",
+        "assets/library/sounds/kenney-interface-sounds/click_003.ogg"
+      ],
+      "volume": 0.7,
+      "seconds": 0.4,
+      "note": "Kenney Interface Sounds, CC0"
+    },
+    "type": {
+      "files": [
+        "assets/library/sounds/oga-cassie-typewriter-sounds/typewriter1.wav",
+        "assets/library/sounds/oga-cassie-typewriter-sounds/typewriter2.wav",
+        "assets/library/sounds/oga-cassie-typewriter-sounds/typewriter3.wav"
+      ],
+      "volume": 0.5,
+      "seconds": 0.3,
+      "note": "Cassie typewriter sounds (OpenGameArt), CC0"
+    },
+    "air": {
+      "files": [
+        "assets/library/sounds/oga-artisticdude-swishes/swish-1.wav",
+        "assets/library/sounds/oga-artisticdude-swishes/swish-2.wav"
+      ],
+      "volume": 0.6,
+      "seconds": 0.8,
+      "note": "artisticdude swishes (OpenGameArt), CC0"
+    },
+    "snap": {
+      "files": [
+        "assets/library/sounds/oga-bmaczero-mechanical-sounds/lightclunk1.wav"
+      ],
+      "volume": 0.8,
+      "seconds": 0.6,
+      "note": "bmaczero mechanical sounds (OpenGameArt), CC0"
+    }
+  }
+}

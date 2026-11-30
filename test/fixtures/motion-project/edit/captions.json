@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "updatedBy": "app",
+  "styles": [
+    {
+      "id": "cap-default",
+      "size": "m",
+      "background": "pill"
+    }
+  ],
+  "cues": []
+}

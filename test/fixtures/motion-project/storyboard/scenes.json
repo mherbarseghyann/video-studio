@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "updatedBy": "app",
+  "scenes": [
+    {
+      "id": "s-open",
+      "title": "Open",
+      "role": "hook",
+      "objective": "Type a request, then the three steps.",
+      "direction": "Motion primitives on the beat grid.",
+      "spokenCopy": "",
+      "onScreenCopy": "Build me a robot arm",
+      "durationFrames": 120,
+      "durationLocked": false,
+      "composition": {
+        "kind": "scene-html",
+        "path": "scenes/s-open/scene.html"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "s-footage",
+      "title": "Demo",
+      "role": "demonstration",
+      "objective": "Show real footage with a label.",
+      "direction": "Full-bleed footage, lower-third label.",
+      "spokenCopy": "",
+      "onScreenCopy": "Real footage, real timing",
+      "durationFrames": 105,
+      "durationLocked": false,
+      "transitionIn": {
+        "kind": "crossfade",
+        "frames": 15
+      },
+      "composition": {
+        "kind": "media"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "s-close",
+      "title": "Close",
+      "role": "cta",
+      "objective": "Number, line, logo and a call to action.",
+      "direction": "Motion primitives on the beat grid.",
+      "spokenCopy": "",
+      "onScreenCopy": "Ship it",
+      "durationFrames": 90,
+      "durationLocked": false,
+      "composition": {
+        "kind": "scene-html",
+        "path": "scenes/s-close/scene.html"
+      },
+      "status": "draft"
+    }
+  ]
+}

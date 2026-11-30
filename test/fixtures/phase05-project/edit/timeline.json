@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "updatedBy": "app",
+  "tracks": [
+    { "id": "t-visual", "kind": "visual", "name": "Footage", "scope": "scene" },
+    { "id": "t-text", "kind": "text", "name": "Labels", "scope": "scene" },
+    { "id": "t-music", "kind": "audio", "name": "Music", "scope": "global" }
+  ],
+  "clips": [
+    { "id": "c-footage", "trackId": "t-visual", "sceneId": "s-footage", "startFrame": -15, "durationFrames": 120, "inFrame": 0,
+      "source": { "kind": "media", "path": "assets/video/footage.mp4" }, "props": { "fit": "cover", "opacity": 1 } },
+    { "id": "c-label", "trackId": "t-text", "sceneId": "s-footage", "startFrame": 10, "durationFrames": 90,
+      "source": { "kind": "text", "fromScene": "onScreenCopy", "style": "lower-third" } },
+    { "id": "c-music", "trackId": "t-music", "startFrame": 0, "durationFrames": 300, "inFrame": 0,
+      "source": { "kind": "media", "path": "assets/audio/music.m4a" }, "props": { "volume": 0.8, "fadeInFrames": 15, "fadeOutFrames": 30 } }
+  ]
+}

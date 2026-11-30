@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "updatedBy": "app",
+  "styles": [ { "id": "cap-default", "size": "m", "background": "pill" } ],
+  "cues": [
+    { "id": "cue-1", "startFrame": 6, "endFrame": 84, "text": "Most teams spend days on one video.", "styleId": "cap-default" },
+    { "id": "cue-2", "startFrame": 96, "endFrame": 186, "text": "This one took a morning.", "styleId": "cap-default" },
+    { "id": "cue-3", "startFrame": 198, "endFrame": 294, "text": "Same footage. Same brand. Less work.", "styleId": "cap-default" }
+  ]
+}

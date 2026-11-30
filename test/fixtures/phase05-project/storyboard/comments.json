@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "updatedBy": "app",
+  "comments": [
+    { "id": "cm-1", "anchor": { "kind": "field", "sceneId": "s-hook", "field": "onScreenCopy" }, "author": "user", "createdAt": "2026-11-23T22:05:00Z",
+      "text": "The hook is fine but try a version that names the reader. Keep it to two short lines.", "status": "open" },
+    { "id": "cm-2", "anchor": { "kind": "scene", "sceneId": "s-proof" }, "author": "user", "createdAt": "2026-11-23T22:06:00Z",
+      "text": "The 16 h -> 3 h value is right (from my notes). Make the last dot land harder.", "status": "open" },
+    { "id": "cm-3", "anchor": { "kind": "scene", "sceneId": "s-footage" }, "author": "user", "createdAt": "2026-11-23T22:07:00Z",
+      "text": "Old note: try a different clip.", "status": "resolved", "resolvedAt": "2026-11-23T22:08:00Z" }
+  ]
+}

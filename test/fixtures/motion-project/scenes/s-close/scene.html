@@ -1,0 +1,20 @@
+<!-- Motion layer test: a slow push on the whole scene, a drawn line, a counter, the logo on the "logo" mark, a CTA that erases. -->
+<div class="mc" data-duration="3" data-m="push" data-at="0" data-to="1.05">
+  <div class="rule" data-m="draw" data-at="beat:14"><svg viewBox="0 0 100 2" preserveAspectRatio="none"><path pathLength="1" d="M0 1H100" stroke="currentColor" stroke-width="2" fill="none"/></svg></div>
+  <svg class="rule2" viewBox="0 0 100 2" preserveAspectRatio="none"><path pathLength="1" d="M0 1H100"/></svg>
+  <div class="num" data-m="count" data-at="beat:14.5" data-from-value="0">128</div>
+  <div class="big" data-m="pop" data-at="mark:logo">Logo</div>
+  <div class="cta" data-m="settle" data-from="up" data-at="mark:logo+1beat" data-out="mark:logo+3beat" data-m-out="erase">Ship it</div>
+</div>
+<style>
+.mc{position:absolute;inset:0;container-type:size;color:var(--brand-text);font-family:var(--font-display)}
+.mc .rule{position:absolute;left:8cqw;width:84cqw;top:28cqh;height:.4cqh;color:var(--brand-accent)}
+.mc .rule svg{display:block;width:100%;height:100%;overflow:visible}
+/* Hand-written CSS on an SVG path, like the logo items: the composition script must retime it to scene time. */
+.mc .rule2{position:absolute;left:8cqw;width:84cqw;top:25cqh;height:.4cqh;overflow:visible;color:var(--brand-accent)}
+.mc .rule2 path{fill:none;stroke:currentColor;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;animation:mc-draw2 .8s linear 0s forwards}
+@keyframes mc-draw2{to{stroke-dashoffset:0}}
+.mc .num{position:absolute;left:8cqw;top:31cqh;font:760 14cqw/1 var(--font-display);font-variant-numeric:tabular-nums}
+.mc .big{position:absolute;left:0;right:0;top:46cqh;text-align:center;font:800 16cqw/1 var(--font-display);letter-spacing:-.04em;color:var(--brand-primary)}
+.mc .cta{position:absolute;left:30cqw;right:30cqw;top:66cqh;text-align:center;font:700 6cqw/1 var(--font-display);padding:2cqw 0}
+</style>

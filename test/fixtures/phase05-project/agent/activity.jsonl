@@ -1,0 +1,4 @@
+{"at":"2026-11-23T19:39:10.630Z","actor":"app","taskId":"T-0001","event":"task_prepared","detail":"Address the open comments on Hook and Proof. Hook: try a version that names the reader, two short lines. Proof: make the last dot land harder. Keep the 16 h -> 3 h numbers exactly."}
+{"at":"2026-11-23T19:39:24Z","actor":"agent:claude-code","taskId":"T-0001","event":"planning","detail":"Proposal for locked hook; direct edit of proof scene."}
+{"at":"2026-11-23T19:39:51Z","actor":"agent:claude-code","taskId":"T-0001","event":"needs_review","detail":"Edited proof scene; proposed hook copy pr-hook-names-reader."}
+{"at":"2026-11-23T19:44:23.977Z","actor":"app","event":"proposal_approved","proposalId":"pr-hook-names-reader","detail":"Hook names the reader"}

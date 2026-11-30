@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "T-0001",
+  "createdAt": "2026-11-23T19:39:10.603Z",
+  "type": "revise-scenes",
+  "instruction": "Address the open comments on Hook and Proof. Hook: try a version that names the reader, two short lines. Proof: make the last dot land harder. Keep the 16 h -> 3 h numbers exactly.",
+  "scope": {
+    "sceneIds": [
+      "s-hook",
+      "s-proof"
+    ]
+  },
+  "basedOn": {
+    "project.json": 1,
+    "storyboard/scenes.json": 1,
+    "edit/timeline.json": 1,
+    "edit/captions.json": 1,
+    "storyboard/comments.json": 1
+  },
+  "brandKit": {
+    "id": "bk_neutral_demo",
+    "version": 1,
+    "path": "brand/brand-kit.json"
+  },
+  "outputProfile": "vertical",
+  "approvals": [
+    {
+      "sceneId": "s-hook",
+      "status": "approved",
+      "locked": true
+    },
+    {
+      "sceneId": "s-proof",
+      "status": "needs_review",
+      "locked": false
+    }
+  ],
+  "openComments": [
+    {
+      "id": "cm-1",
+      "sceneId": "s-hook",
+      "field": "onScreenCopy",
+      "text": "The hook is fine but try a version that names the reader. Keep it to two short lines."
+    },
+    {
+      "id": "cm-2",
+      "sceneId": "s-proof",
+      "text": "The 16 h -> 3 h value is right (from my notes). Make the last dot land harder."
+    }
+  ],
+  "paths": {
+    "claudeMd": "agent/CLAUDE.md",
+    "scenes": "storyboard/scenes.json",
+    "timeline": "edit/timeline.json",
+    "captions": "edit/captions.json",
+    "sceneFiles": [
+      "scenes/s-proof/scene.html"
+    ]
+  },
+  "resultFile": "agent/outbox/T-0001.result.json"
+}

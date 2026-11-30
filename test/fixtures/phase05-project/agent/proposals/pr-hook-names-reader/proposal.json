@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "pr-hook-names-reader",
+  "taskId": "T-0001",
+  "createdAt": "2026-11-23T19:39:40Z",
+  "title": "Hook names the reader",
+  "summary": "Same promise, addressed to the viewer: \"You edit less. / You ship more.\" Two short lines; line two keeps the brand-primary emphasis. Creative interpretation of cm-1; no facts changed.",
+  "origin": "comment cm-1 (user) via task T-0001",
+  "baseRevisions": { "storyboard/scenes.json": 1 },
+  "affects": { "sceneIds": ["s-hook"], "clipIds": [] },
+  "patch": [
+    { "file": "storyboard/scenes.json", "op": "replace", "path": "/scenes/0/onScreenCopy", "value": "You edit less.\nYou ship more." }
+  ]
+}

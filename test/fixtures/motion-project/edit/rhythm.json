@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "updatedBy": "app",
+  "tempo": {
+    "bpm": 120,
+    "offsetSeconds": 0.5,
+    "beatsPerBar": 4
+  },
+  "marks": [
+    {
+      "id": "drop",
+      "label": "Drop",
+      "at": "beat:8"
+    },
+    {
+      "id": "logo",
+      "label": "Logo hit",
+      "at": "bar:4"
+    }
+  ],
+  "regions": [
+    {
+      "id": "stop",
+      "kind": "silence",
+      "from": "mark:logo-0.5beat",
+      "to": "mark:logo"
+    },
+    {
+      "id": "under-cta",
+      "kind": "duck",
+      "from": "mark:logo+1beat",
+      "to": "mark:logo+3beat",
+      "db": -6
+    }
+  ]
+}
