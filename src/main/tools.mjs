@@ -5,7 +5,6 @@ import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
 import { constants } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { homedir } from 'node:os';
-import { createRequire } from 'node:module';
 
 const run = (bin, args) => new Promise((res) => execFile(bin, args, { timeout: 8000, maxBuffer: 4 << 20 }, (err, stdout, stderr) => res({ err, out: `${stdout}${stderr}` })));
 const exists = async (p) => { try { await access(p, constants.X_OK); return true; } catch { return false; } };
@@ -51,13 +50,12 @@ export async function detectTools(settings) {
   ffprobePath ??= await firstOnPath('ffprobe');
   const ffprobe = ffprobePath && (await exists(ffprobePath)) ? { ok: true, path: ffprobePath } : { ok: false, problem: 'not found' };
 
-  const require = createRequire(import.meta.url);
   let browserPath = null; let pinned = 'pinned version';
   try {
     const engine = await import('@hyperframes/engine');
     browserPath = process.env.PRODUCER_HEADLESS_SHELL_PATH || engine.resolveHeadlessShellPath?.() || null;
-    const src = await readFile(join(dirname(require.resolve('@hyperframes/engine')), 'services', 'chromeHostCeiling.js'), 'utf8');
-    pinned = /const CHROME_VERSION = "([\d.]+)"/.exec(src)?.[1] ?? pinned;
+    // The engine pins the headless shell per host (an older build on macOS 12); ask it, never parse its files.
+    pinned = (await import('@hyperframes/engine/chrome-host-ceiling')).managedChromeVersion() ?? pinned;
   } catch { /* engine missing: reported below */ }
   const browser = browserPath ? { ok: true, path: browserPath } : { ok: false, problem: 'not installed', command: `npx @puppeteer/browsers install chrome-headless-shell@${pinned} --path ~/.cache/puppeteer` };
   return {
