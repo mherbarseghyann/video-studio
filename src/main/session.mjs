@@ -301,6 +301,8 @@ export async function openSession(root, ctx) {
     const tl = d['edit/timeline.json'];
     return {
       ...state, ready: true, root,
+      // Brainstorm and Storyboard stages: off by default (storyboards are made outside the studio). Setting `planningStages`.
+      planningStages: Boolean(ctx.planningStages),
       project: { name: project.name, fps: project.fps, profiles: project.profiles.map((p) => ({ id: p.id, label: p.label })), brandKit: d['brand/brand-kit.json'].name, colors: d['brand/brand-kit.json'].colors },
       profile, revisions: Object.fromEntries(Object.entries(d).map(([k, v]) => [k, v.revision ?? null])),
       scenes: sceneWindows(scenesDoc.scenes).map((w) => ({ ...w.scene, start: w.start, end: w.end, thumb: thumbs[w.scene.id] ?? null,
@@ -566,5 +568,7 @@ export async function openSession(root, ctx) {
     ipc.removeAll();
   }
 
-  return { root, events, fullState, broadcast, compDir, dispose, name: () => lastValid?.['project.json'].name ?? root };
+  return { root, events, fullState, broadcast, compDir, dispose, name: () => lastValid?.['project.json'].name ?? root,
+    // Command line export (vs export): the same exporter and checks as the Export sheet.
+    exportStart: (profiles, quality) => exporter.start(profiles, quality) };
 }

@@ -222,7 +222,9 @@ Claude Code may read this folder. Change Library and Brand Kits through the app 
     const meta = { schemaVersion: 1, revision: 1, updatedBy: 'app' };
     const P916 = { id: 'vertical', label: 'Reels 9:16', width: 1080, height: 1920, safeZones: [{ id: 'ui-safe', label: 'Platform UI safe area', x: 6, y: 12, w: 76, h: 64 }] };
     const P169 = { id: 'horizontal', label: 'X / LinkedIn 16:9', width: 1920, height: 1080, safeZones: [{ id: 'title-safe', label: 'Title safe', x: 5, y: 5, w: 90, h: 90 }] };
-    const chosen = [profiles?.includes('vertical') !== false && P916, profiles?.includes('horizontal') && P169].filter(Boolean);
+    // 4:5 for LinkedIn and the Instagram feed: keep 72 px at the sides and 114 px clear at the bottom (measured on the LinkedIn cut).
+    const P45 = { id: 'portrait', label: 'Feed 4:5', width: 1080, height: 1350, safeZones: [{ id: 'feed-safe', label: 'Feed safe area', x: 6.7, y: 5.3, w: 86.6, h: 86.3 }] };
+    const chosen = [profiles?.includes('vertical') !== false && P916, profiles?.includes('horizontal') && P169, profiles?.includes('portrait') && P45].filter(Boolean);
     if (!chosen.length) chosen.push(P916);
     const files = {
       'project.json': { ...meta, id: `p_${Date.now().toString(36)}`, name: name.trim(), status: 'draft', fps: 30, brandKitRef: { id: k.kit.id, version: k.kit.version }, activeProfileId: chosen[0].id, profiles: chosen },

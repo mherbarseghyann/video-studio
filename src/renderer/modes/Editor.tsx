@@ -284,7 +284,7 @@ function EditorInspector() {
       <div className="ed-section"><h3>Selected scene</h3>
         <div className="insp-title"><b style={{ fontSize: 15 }}>{s.title}</b><Chip status={s.status !== 'approved' && s.storyApproval ? 'story' : s.status} label={s.status === 'approved' ? 'Shot approved' : s.storyApproval ? 'Story approved' : undefined} /></div>
         {S.agentChanges[s.id] && <div style={{ marginTop: 6 }}><span className="agent-tag">Changed by Claude Code</span></div>}
-        <div className="muted small" style={{ marginTop: 6 }}>{s.status === 'approved' ? 'Shot approved: picture and sound are locked.' : s.storyApproval ? 'Story approved. Add motion, sound and a transition, then approve the shot.' : 'Story not approved yet: text and length may still change.'}</div>
+        <div className="muted small" style={{ marginTop: 6 }}>{s.status === 'approved' ? 'Shot approved: picture and sound are locked.' : !S.planningStages ? 'Not approved yet: everything in this scene can still change.' : s.storyApproval ? 'Story approved. Add motion, sound and a transition, then approve the shot.' : 'Story not approved yet: text and length may still change.'}</div>
         {s.status !== 'approved' && <div className="insp-actions">
           <button className="btn approve" type="button" data-action="approve-shot" onClick={async () => handle(await api().decideScene(s.id, 'approved', null, rev()), `Shot of ${s.title} approved`)}>Approve shot</button>
           {!u.addOpen && <button className="btn pill" type="button" onClick={() => setUi({ addOpen: true })}>＋ Add sound or motion</button>}

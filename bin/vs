@@ -1,0 +1,26 @@
+#!/bin/bash
+# vs: Video Studio on the command line. It runs the app's own code offscreen (src/main/cli.mjs) and prints one JSON result.
+#   vs status [--project DIR] | vs validate --project DIR | vs export --project DIR [--profile vertical,portrait] [--quality high]
+#   vs new --name NAME [--kit ID] [--formats vertical,portrait,horizontal] | vs frames --project DIR --at 0,45 --out DIR
+#   vs open --project DIR      (opens the visible app on that project; a running app window switches to it)
+# Exit code 0 = ok. Set VS_DEBUG=1 to see the app's own log lines.
+set -u
+SRC="$0"; while [ -h "$SRC" ]; do D="$(cd -P "$(dirname "$SRC")" && pwd)"; SRC="$(readlink "$SRC")"; case "$SRC" in /*) ;; *) SRC="$D/$SRC";; esac; done
+APP="$(cd -P "$(dirname "$SRC")/.." && pwd)"
+ELECTRON="$APP/node_modules/.bin/electron"
+[ -x "$ELECTRON" ] || { echo '{"ok":false,"error":"Video Studio is not installed here: run npm ci in '"$APP"'"}'; exit 1; }
+CMD="${1:-help}"; shift || true
+case "$CMD" in
+  help|-h|--help) sed -n '2,6p' "$0" | sed 's/^# \{0,1\}//'; exit 0;;
+  open)
+    [ -f "$APP/dist/ui/index.html" ] || (cd "$APP" && ./node_modules/.bin/vite build >/dev/null 2>&1)
+    mkdir -p "$APP/out.nosync"
+    nohup "$ELECTRON" "$APP/src/main/main.mjs" "$@" > "$APP/out.nosync/vs-open.log" 2>&1 &
+    echo '{"ok":true,"opened":true}'; exit 0;;
+esac
+OUT="$(mktemp -t vs)"
+if [ "${VS_DEBUG:-0}" = 1 ]; then "$ELECTRON" "$APP/src/main/main.mjs" --cli "$CMD" "$@" | tee "$OUT"; CODE=${PIPESTATUS[0]}
+else "$ELECTRON" "$APP/src/main/main.mjs" --cli "$CMD" "$@" > "$OUT" 2>/dev/null; CODE=$?; fi
+LINE="$(grep '^VS_RESULT ' "$OUT" | tail -1)"; rm -f "$OUT"
+if [ -n "$LINE" ]; then echo "${LINE#VS_RESULT }"; else echo '{"ok":false,"error":"no result from the app (run with VS_DEBUG=1)"}'; [ "$CODE" = 0 ] && CODE=1; fi
+exit $CODE

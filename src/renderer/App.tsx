@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useStudio, useUi, setUi, ui, studio, toast, handle, api, remember, STAGES, type Mode } from './store';
+import { useStudio, useUi, setUi, ui, studio, toast, handle, api, remember, stagesFor, type Mode } from './store';
 import { clock, cx } from './util';
 import { Storyboard } from './modes/Storyboard';
 import { Editor, splitSelected, deleteSelected } from './modes/Editor';
@@ -42,7 +42,7 @@ function Header() {
         <button className="icon ghost home-btn" id="home-open" type="button" title="All projects" onClick={async () => { if (playback.get().playing) await pause(); handle(await api().closeProject()); }}>‹</button>
         <ProjectMenu /><span id="brand" className="muted">· {S.project.brandKit}</span></div>
       <nav className="modes" role="tablist" aria-label="Stage">
-        {STAGES.map(([m, label, key]) => (
+        {stagesFor(S.planningStages).map(([m, label, key]) => (
           <button key={m} role="tab" data-mode={m} aria-selected={u.mode === m} title={`${label} (${key})`} onClick={() => setMode(m)}>{label}</button>))}
         <span className="modes-sep" />
         <button role="tab" data-mode="review" aria-selected={u.mode === 'review'} title="Activity: Claude Code results, proposals and exports (A)" onClick={() => setMode('review')}>
@@ -123,6 +123,8 @@ export function App() {
   useEffect(() => { document.body.classList.toggle('has-banner', Boolean(S?.errors?.length)); }, [S?.errors?.length]);
   // A different project: drop selections that belong to the last one.
   useEffect(() => { setUi({ boardSel: null, item: null, multi: [] }); }, [S?.root]);
+  // Without planning stages, a project never opens on Brainstorm or Storyboard.
+  useEffect(() => { if (S?.ready && !S.planningStages && (u.mode === 'brainstorm' || u.mode === 'storyboard')) setMode('editor'); }, [S?.ready, S?.planningStages, u.mode]);
   // Keep a valid selection.
   useEffect(() => { if (S?.ready && (!u.sel || !S.scenes.some((s) => s.id === u.sel))) setUi({ sel: S.scenes[0]?.id ?? null }); }, [S, u.sel]);
 
@@ -139,8 +141,8 @@ export function App() {
       if (typing || ui.get().briefOpen || ui.get().exportOpen || ui.get().helpOpen || e.metaKey || e.ctrlKey) return;
       const S = studio.get(); const st = ui.get(); if (!S) return;
       const k = e.key;
-      const stage = STAGES.find((x) => x[2] === k); if (stage) { setMode(stage[0]); return; }
-      if (k === 'a' || k === 'A') { setMode(ui.get().mode === 'review' ? 'storyboard' : 'review'); return; }
+      const stage = stagesFor(S.planningStages).find((x) => x[2] === k); if (stage) { setMode(stage[0]); return; }
+      if (k === 'a' || k === 'A') { setMode(ui.get().mode === 'review' ? (S.planningStages ? 'storyboard' : 'editor') : 'review'); return; }
       if ((k === 'g' || k === 'G') && st.mode === 'storyboard') { const v = st.sbView === 'canvas' ? 'grid' : 'canvas'; remember('sbView', v); setUi({ sbView: v }); return; }
       if ((k === 'l' || k === 'L') && st.mode === 'editor') { setUi({ addOpen: !st.addOpen }); return; }
       if (st.mode === 'editor') {
@@ -171,8 +173,8 @@ export function App() {
       <Header />
       <Banner />
       <main className="view">
-        <Brainstorm />
-        <Storyboard />
+        {S.planningStages && <Brainstorm />}
+        {S.planningStages && <Storyboard />}
         <Editor />
         <FinalReview />
         <Review />

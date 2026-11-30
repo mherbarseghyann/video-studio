@@ -1,5 +1,6 @@
 // Creative Studio app shell. One window shows Home (Projects, Library, Brand Kits) or one open project (a ProjectSession).
 // Usage: electron src/main/main.mjs [--project <dir>] [--studio <dir>] [--harness <results.json> --suite <name> --shots <dir>] [--live-shots <dir>]
+//        electron src/main/main.mjs --cli <status|validate|export|new|frames> … (see cli.mjs; bin/vs wraps this)
 import { app, BrowserWindow, ipcMain, clipboard, dialog, shell } from 'electron';
 import { detectTools, settingsStore } from './tools.mjs';
 import { resolve, join, dirname } from 'node:path';
@@ -9,6 +10,8 @@ import { mkdir, writeFile, appendFile } from 'node:fs/promises';
 import { registerSchemes, serveFolder, blockNetwork, quietChromium, COMPOSITION_CSP, UI_CSP, LIBRARY_CSP } from './protocol.mjs';
 import { openSession } from './session.mjs';
 import { createHome } from './home.mjs';
+import { runCli } from './cli.mjs';
+import { readFileSync } from 'node:fs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const arg = (name) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : undefined; };
@@ -16,14 +19,23 @@ const startProject = arg('--project') ? resolve(arg('--project')) : null;
 const harnessOut = arg('--harness');
 const liveShots = arg('--live-shots');
 const harness = Boolean(harnessOut);
-const offscreen = harness || Boolean(liveShots);
+// Command line mode: offscreen, no app window, its own app data (so it runs beside an open app window), one JSON result line.
+const cli = arg('--cli');
+const offscreen = harness || Boolean(liveShots) || Boolean(cli);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 quietChromium(app);
 registerSchemes(['app', 'comp', 'lib']);
 // One app window at a time: a second launch focuses the running one (tests run side by side, so they are exempt).
-if (!harness && !app.requestSingleInstanceLock()) app.exit(0);
-app.on('second-instance', () => { if (win && !win.isDestroyed()) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); } });
+// The app's settings (Studio folder, tool paths) always come from the app's own data, also in command line mode.
+const appUserData = app.getPath('userData');
+if (cli) { app.setPath('userData', join(app.getPath('appData'), 'Creative Studio CLI')); app.dock?.hide(); }
+if (!harness && !cli && !app.requestSingleInstanceLock()) app.exit(0);
+// A second launch focuses the running window; with --project it also opens that project there (`vs open`).
+app.on('second-instance', (_e, argv) => {
+  const i = argv.indexOf('--project'); if (i > 0 && argv[i + 1]) void openProject(resolve(argv[i + 1])).catch((err) => console.error('[open]', err));
+  if (win && !win.isDestroyed()) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); }
+});
 // Test runs get their own app data (settings, recent projects, window storage), so they never change the user's app.
 if (harness) app.setPath('userData', resolve(arg('--user-data') ?? 'out.nosync/test-userdata'));
 
@@ -33,11 +45,13 @@ let S = null; // the open ProjectSession, or null on Home
 const events = [];
 
 // ---------- App-level settings and tools ----------
-const settings = settingsStore(app.getPath('userData'));
+const settings = settingsStore(harness ? app.getPath('userData') : appUserData);
 let toolsCache = null;
 const tools = async (fresh = false) => { if (fresh || !toolsCache) toolsCache = await detectTools(settings); return toolsCache; };
 const studioDir = resolve(arg('--studio') ?? (await settings.read()).studioDir ?? join(homedir(), 'Creative Studio'));
 const home = createHome({ studioDir, userData: app.getPath('userData') });
+// Brainstorm and Storyboard are hidden unless settings.json has "planningStages": true. Test runs keep them (the suites walk through them).
+const planningStages = process.env.LCS_PLANNING ? process.env.LCS_PLANNING === '1' : harness || (await settings.read()).planningStages === true;
 
 // ---------- Session-scoped IPC: handlers a session registers are removed when it closes ----------
 function sessionIpc() {
@@ -56,7 +70,7 @@ let switching = Promise.resolve();
 function openProject(root) {
   switching = switching.then(async () => {
     if (S) { await S.dispose(); S = null; }
-    S = await openSession(root, { getWin: () => win, shared, ipc: sessionIpc(), tools, toolsCache: () => toolsCache, settings, home });
+    S = await openSession(root, { getWin: () => win, shared, ipc: sessionIpc(), tools, toolsCache: () => toolsCache, settings, home, planningStages });
     if (!harness) await home.touchRecent(root, S.name()); // test runs never touch the user's recent list
     await sendState();
     return { ok: true };
@@ -110,6 +124,16 @@ app.whenReady().then(async () => {
   shared.thumbWin = new BrowserWindow({ show: false, width: 1080, height: 1920, useContentSize: true, enableLargerThanScreen: true,
     webPreferences: { offscreen: true, sandbox: true, contextIsolation: true, nodeIntegration: false, backgroundThrottling: false } });
   shared.thumbWin.webContents.setFrameRate(30);
+  if (cli) {
+    const version = JSON.parse(readFileSync(join(here, '../../package.json'), 'utf8')).version;
+    let result;
+    try { result = await runCli(cli, { arg, openProject, session: () => S, tools, home, studioDir, shared, version }); }
+    catch (e) { result = { ok: false, error: String(e.message ?? e) }; }
+    try { if (S) await S.dispose(); } catch { /* exiting */ }
+    process.stdout.write(`\nVS_RESULT ${JSON.stringify(result)}\n`);
+    app.exit(result.ok ? 0 : 1);
+    return;
+  }
   if (startProject) await openProject(startProject);
   win = new BrowserWindow({
     width: 1440, height: 900, minWidth: 1100, minHeight: 700, show: !offscreen, backgroundColor: '#111214', title: 'Creative Studio',

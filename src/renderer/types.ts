@@ -58,6 +58,8 @@ export interface StudioState {
   board: { nodes: BoardNode[]; viewport: { x: number; y: number; zoom: number } | null };
   final: { pictureLock: { at: string; note?: string } | null; masters: { profileId: string; renderId: string; at: string; note?: string }[] };
   brief: string;
+  /** Brainstorm and Storyboard stages are shown only when the app setting planningStages is on. */
+  planningStages: boolean;
   /** Beat grid, named marks (resolved to frames) and music regions from edit/rhythm.json. */
   rhythm: { tempo: { bpm: number; offsetSeconds: number; beatsPerBar: number } | null; marks: { id: string; label?: string; at: string; frame: number | null; error?: string }[]; regions: { id: string; kind: 'silence' | 'duck'; from: string; to: string; db?: number }[] };
   tracks: Track[];

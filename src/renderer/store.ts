@@ -15,6 +15,8 @@ function createStore<T>(initial: T) {
 /** Stages 1–4 plus Activity ('review' is the Activity room: Claude Code results, proposals, exports). */
 export type Mode = 'brainstorm' | 'storyboard' | 'editor' | 'final' | 'review';
 export const STAGES: [Mode, string, string][] = [['brainstorm', 'Brainstorm', '1'], ['storyboard', 'Storyboard', '2'], ['editor', 'Editor', '3'], ['final', 'Final review', '4']];
+/** The stages this app shows: without planning stages, the work starts in the Editor. */
+export const stagesFor = (planning: boolean) => (planning ? STAGES : STAGES.filter(([m]) => m !== 'brainstorm' && m !== 'storyboard'));
 export type Tab = 'details' | 'text' | 'refs' | 'comments';
 export interface UiState {
   mode: Mode; sel: string | null; multi: string[]; tab: Tab; filter: 'all' | 'review' | 'changes_requested' | 'approved';
