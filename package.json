@@ -1,7 +1,7 @@
 {
   "name": "creative-studio",
   "private": true,
-  "version": "0.3.2",
+  "version": "0.3.3",
   "type": "module",
   "description": "Local-first video and motion-design studio. Collaborates with Claude Code through project files only.",
   "main": "src/main/main.mjs",

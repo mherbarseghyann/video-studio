@@ -30,10 +30,12 @@ registerSchemes(['app', 'comp', 'lib']);
 // The app's settings (Studio folder, tool paths) always come from the app's own data, also in command line mode.
 const appUserData = app.getPath('userData');
 if (cli) { app.setPath('userData', join(app.getPath('appData'), 'Creative Studio CLI')); app.dock?.hide(); }
-if (!harness && !cli && !app.requestSingleInstanceLock()) app.exit(0);
+// A second launch hands its project (already an absolute path) to the running window as data: Chromium adds its own
+// switches to the forwarded argv, and a relative path would resolve against the wrong folder.
+if (!harness && !cli && !app.requestSingleInstanceLock({ project: startProject })) app.exit(0);
 // A second launch focuses the running window; with --project it also opens that project there (`vs open`).
-app.on('second-instance', (_e, argv) => {
-  const i = argv.indexOf('--project'); if (i > 0 && argv[i + 1]) void openProject(resolve(argv[i + 1])).catch((err) => console.error('[open]', err));
+app.on('second-instance', (_e, _argv, _cwd, data) => {
+  if (data?.project) void openProject(data.project).catch((err) => console.error('[open]', err));
   if (win && !win.isDestroyed()) { if (win.isMinimized()) win.restore(); win.show(); win.focus(); }
 });
 // Test runs get their own app data (settings, recent projects, window storage), so they never change the user's app.
