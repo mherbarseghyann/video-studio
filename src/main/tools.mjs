@@ -4,6 +4,7 @@ import { execFile } from 'node:child_process';
 import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
 import { constants } from 'node:fs';
 import { join, dirname } from 'node:path';
+import { homedir } from 'node:os';
 import { createRequire } from 'node:module';
 
 const run = (bin, args) => new Promise((res) => execFile(bin, args, { timeout: 8000, maxBuffer: 4 << 20 }, (err, stdout, stderr) => res({ err, out: `${stdout}${stderr}` })));
@@ -34,12 +35,18 @@ async function firstOnPath(name) {
   return null;
 }
 
-/** Order: environment variable, the path picked in the app, then PATH and the usual Homebrew folders. */
+/** The video-editor toolkit's config (~/.video-studio/config.json): one place for tool paths, shared with vstk. */
+export async function videoStudioConfig() {
+  const home = process.env.VIDEO_STUDIO_HOME || join(homedir(), '.video-studio');
+  try { return JSON.parse(await readFile(join(home, 'config.json'), 'utf8')); } catch { return {}; }
+}
+
+/** Order: environment variable, the path picked in the app, the video-editor config, then PATH and the usual Homebrew folders. */
 export async function detectTools(settings) {
-  const s = await settings.read();
-  const ffmpegPath = process.env.LCS_FFMPEG || s.ffmpegPath || (await firstOnPath('ffmpeg'));
+  const s = await settings.read(); const vc = await videoStudioConfig();
+  const ffmpegPath = process.env.LCS_FFMPEG || s.ffmpegPath || vc.ffmpeg || (await firstOnPath('ffmpeg'));
   const ffmpeg = ffmpegPath ? await checkFfmpeg(ffmpegPath) : { ok: false, problem: 'not found' };
-  let ffprobePath = process.env.LCS_FFPROBE || s.ffprobePath || null;
+  let ffprobePath = process.env.LCS_FFPROBE || s.ffprobePath || vc.ffprobe || null;
   if (!ffprobePath && ffmpegPath && (await exists(join(dirname(ffmpegPath), 'ffprobe')))) ffprobePath = join(dirname(ffmpegPath), 'ffprobe');
   ffprobePath ??= await firstOnPath('ffprobe');
   const ffprobe = ffprobePath && (await exists(ffprobePath)) ? { ok: true, path: ffprobePath } : { ok: false, problem: 'not found' };

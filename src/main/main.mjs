@@ -2,7 +2,7 @@
 // Usage: electron src/main/main.mjs [--project <dir>] [--studio <dir>] [--harness <results.json> --suite <name> --shots <dir>] [--live-shots <dir>]
 //        electron src/main/main.mjs --cli <status|validate|export|new|frames> … (see cli.mjs; bin/vs wraps this)
 import { app, BrowserWindow, ipcMain, clipboard, dialog, shell } from 'electron';
-import { detectTools, settingsStore } from './tools.mjs';
+import { detectTools, settingsStore, videoStudioConfig } from './tools.mjs';
 import { resolve, join, dirname } from 'node:path';
 import { homedir } from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -48,7 +48,8 @@ const events = [];
 const settings = settingsStore(harness ? app.getPath('userData') : appUserData);
 let toolsCache = null;
 const tools = async (fresh = false) => { if (fresh || !toolsCache) toolsCache = await detectTools(settings); return toolsCache; };
-const studioDir = resolve(arg('--studio') ?? (await settings.read()).studioDir ?? join(homedir(), 'Creative Studio'));
+// The Studio folder: --studio, the app's setting, the video-editor config (~/.video-studio/config.json), then ~/Creative Studio.
+const studioDir = resolve(arg('--studio') ?? (await settings.read()).studioDir ?? (await videoStudioConfig()).studioDir ?? join(homedir(), 'Creative Studio'));
 const home = createHome({ studioDir, userData: app.getPath('userData') });
 // Brainstorm and Storyboard are hidden unless settings.json has "planningStages": true. Test runs keep them (the suites walk through them).
 const planningStages = process.env.LCS_PLANNING ? process.env.LCS_PLANNING === '1' : harness || (await settings.read()).planningStages === true;
