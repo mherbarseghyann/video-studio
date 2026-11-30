@@ -4,7 +4,7 @@
 //   vs status   [--project <dir>]                 tools, Studio folder, and the project's state and renders
 //   vs validate --project <dir>                   load + compile every format; motion and file errors
 //   vs export   --project <dir> [--profile vertical,horizontal,portrait] [--quality draft|standard|high]
-//   vs new      --name <name> [--kit <brandKitId>] [--formats vertical,horizontal,portrait] [--dir <folder>]
+//   vs new      --name <name> --kit <brandKitId> [--formats vertical,horizontal,portrait] [--dir <folder>]
 //   vs frames   --project <dir> --at <frame,frame,…> --out <dir> [--profile <id>]   full-size preview frames as PNG
 //   vs open     --project <dir>                   open the project in the app window (starts the app if needed)
 import { BrowserWindow } from 'electron';
@@ -69,9 +69,12 @@ export async function runCli(cmd, { arg, openProject, session, tools, home, stud
       if (!name) throw new Error('--name <name> is required');
       await home.ensure();
       const kits = await home.brandKits();
-      const kitId = arg('--kit') ?? kits.find((k) => k.kit)?.id;
+      const choices = kits.filter((k) => k.kit).map((k) => ({ id: k.id, name: k.kit.name }));
+      // Never guess a brand: another client's kit would copy their logos and fonts into this project.
+      const kitId = arg('--kit');
+      if (!kitId) return { ok: false, error: 'Choose a brand kit with --kit <id>: the person\'s own brand, or a neutral kit.', kits: choices };
       const r = await home.createProject({ name, kitId, profiles: list(arg('--formats'), ['vertical']), dir: arg('--dir') ? resolve(arg('--dir')) : undefined });
-      return r.ok ? { ok: true, path: r.path, kit: kitId } : { ok: false, error: r.refused, kits: kits.map((k) => k.id) };
+      return r.ok ? { ok: true, path: r.path, kit: choices.find((k) => k.id === kitId) } : { ok: false, error: r.refused, kits: choices };
     }
     case 'frames': {
       need();

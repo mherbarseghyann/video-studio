@@ -60,7 +60,7 @@ export async function detectTools(settings) {
   const browser = browserPath ? { ok: true, path: browserPath } : { ok: false, problem: 'not installed', command: `npx @puppeteer/browsers install chrome-headless-shell@${pinned} --path ~/.cache/puppeteer` };
   return {
     ready: ffmpeg.ok && ffprobe.ok && browser.ok,
-    ffmpeg: { ...ffmpeg, install: 'Install FFmpeg (for example `brew install ffmpeg`), or pick an ffmpeg binary you already have.' },
+    ffmpeg: { ...ffmpeg, install: 'Pick an ffmpeg binary you already have, or run the video-editor setup (start), which installs one for Video Studio only.' },
     ffprobe, browser,
   };
 }
