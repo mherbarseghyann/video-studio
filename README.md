@@ -56,3 +56,7 @@ Test runs use their own app data (`out.nosync/test-userdata`) and never touch yo
 | `test/` | Click-through suite (`ui.mjs`), restart check (`persist.mjs`), engine checks (`ops.mjs`), round-trip helpers, fixture project |
 
 `node_modules` is a symlink to `node_modules.nosync` and outputs go to `out.nosync/`, so iCloud does not sync them.
+
+## Licence
+
+MIT (see `LICENSE`). The fonts in `src/renderer/fonts` keep SIL OFL 1.1 (files in `src/renderer/fonts/licenses`); the sounds in `test/fixtures` keep CC0 1.0 (`pack.json` next to each pack).
